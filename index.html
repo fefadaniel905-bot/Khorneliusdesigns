@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khornelius Designs — Creative Minds. Powerful Impact.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --dark: #111111;
+    --card: #1A1A1A;
+    --gold: #F5A623;
+    --gold2: #FFB74D;
+    --white: #FFFFFF;
+    --muted: #888888;
+    --border: rgba(245,166,35,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Figtree', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem; height: 54px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; color: var(--white); letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold); color: var(--black);
+    padding: 0.45rem 1rem; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 700; text-decoration: none;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    padding: 4.5rem 1.5rem 3rem;
+    text-align: center; position: relative; overflow: hidden;
+    min-height: 90svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,166,35,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,166,35,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.3);
+    color: var(--gold); padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+    animation: up 0.6s ease both;
+  }
+
+  .hero-tagline {
+    font-style: italic; font-size: 0.9rem; color: var(--gold);
+    margin-bottom: 0.5rem; position: relative; z-index: 1;
+    animation: up 0.6s 0.05s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 13vw, 6rem);
+    line-height: 0.95; letter-spacing: 0.02em;
+    color: var(--white); margin-bottom: 0.3rem;
+    position: relative; z-index: 1;
+    animation: up 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .gold { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 0.88rem; color: rgba(255,255,255,0.5);
+    font-weight: 300; line-height: 1.7;
+    max-width: 280px; margin: 1rem auto 2.5rem;
+    position: relative; z-index: 1;
+    animation: up 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; flex-direction: column; gap: 0.75rem;
+    max-width: 280px; margin: 0 auto;
+    position: relative; z-index: 1;
+    animation: up 0.6s 0.3s ease both;
+  }
+
+  .btn-gold {
+    background: var(--gold); color: var(--black);
+    padding: 1rem 2rem; border-radius: 12px; text-decoration: none;
+    font-size: 0.92rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    transition: transform 0.18s;
+  }
+
+  .btn-gold:active { transform: scale(0.97); }
+
+  .btn-ghost {
+    background: transparent; color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.95rem 2rem; border-radius: 12px; text-decoration: none;
+    font-size: 0.88rem; font-weight: 400;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+
+  /* ── TRUST STRIP ── */
+  .trust-strip {
+    background: var(--gold);
+    padding: 1rem 1rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0.3rem;
+  }
+
+  .trust-item { text-align: center; }
+  .trust-icon { font-size: 1.1rem; display: block; margin-bottom: 0.2rem; }
+  .trust-label { font-size: 0.62rem; font-weight: 800; color: var(--black); text-transform: uppercase; letter-spacing: 0.06em; display: block; }
+  .trust-desc { font-size: 0.58rem; color: rgba(10,10,10,0.6); font-weight: 500; }
+
+  /* ── SERVICES ── */
+  .services-section { padding: 3.5rem 1.5rem; background: var(--dark); }
+  .services-inner { max-width: 480px; margin: 0 auto; }
+
+  .eyebrow {
+    font-size: 0.68rem; font-weight: 700; color: var(--gold);
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.5rem; text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--white);
+    text-align: center; letter-spacing: 0.03em; margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    font-size: 0.82rem; color: var(--muted); font-weight: 300;
+    line-height: 1.7; margin-bottom: 2rem; text-align: center;
+  }
+
+  .services-grid { display: flex; flex-direction: column; gap: 0.85rem; }
+
+  .service-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(245,166,35,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+
+  .service-name { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.15rem; }
+  .service-desc { font-size: 0.73rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+  /* ── PROCESS ── */
+  .process-section { padding: 3.5rem 1.5rem; background: var(--black); }
+  .process-inner { max-width: 480px; margin: 0 auto; }
+
+  .steps { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; }
+  .step-row { display: flex; gap: 1rem; }
+  .step-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+
+  .step-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gold); color: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.85rem; flex-shrink: 0;
+  }
+
+  .step-line { width: 2px; flex: 1; background: rgba(245,166,35,0.2); margin: 4px 0; min-height: 35px; }
+  .step-content { padding-bottom: 1.8rem; padding-top: 0.3rem; }
+  .step-content h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--white); }
+  .step-content p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* ── SOCIAL ── */
+  .social-section { padding: 3rem 1.5rem; background: var(--dark); border-top: 1px solid var(--border); }
+  .social-inner { max-width: 480px; margin: 0 auto; }
+
+  .social-grid { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+
+  .social-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: inherit; transition: border-color 0.2s;
+  }
+
+  .social-card:active { border-color: var(--gold); }
+  .social-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .social-platform { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 0.15rem; }
+  .social-handle { font-size: 0.88rem; font-weight: 600; color: var(--white); }
+  .social-arrow { color: var(--muted); margin-left: auto; }
+
+  /* ── CTA ── */
+  .cta-section { padding: 3.5rem 1.5rem 4rem; max-width: 480px; margin: 0 auto; }
+
+  .cta-box {
+    background: var(--card); border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 22px; padding: 2.5rem 1.5rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(245,166,35,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cta-script {
+    font-style: italic; font-size: 1.1rem; color: var(--gold);
+    margin-bottom: 0.3rem; position: relative; z-index: 1;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+    color: var(--white); letter-spacing: 0.05em; margin-bottom: 0.5rem;
+    position: relative; z-index: 1;
+  }
+
+  .cta-sub {
+    font-size: 0.82rem; color: var(--muted); font-weight: 300;
+    line-height: 1.7; margin-bottom: 1.8rem; position: relative; z-index: 1;
+  }
+
+  .contact-options { display: flex; flex-direction: column; gap: 0.75rem; position: relative; z-index: 1; }
+
+  .contact-btn {
+    padding: 1rem 1.5rem; border-radius: 12px; text-decoration: none;
+    font-weight: 700; font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    transition: transform 0.18s;
+  }
+
+  .contact-btn:active { transform: scale(0.97); }
+  .contact-btn.wa { background: #25D366; color: white; }
+  .contact-btn.call { background: var(--gold); color: var(--black); }
+  .contact-btn.email { background: rgba(255,255,255,0.05); color: var(--white); border: 1px solid var(--border); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem; text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; color: var(--white); letter-spacing: 0.05em; margin-bottom: 0.2rem;
+  }
+
+  .footer-logo span { color: var(--gold); }
+  .footer-sub { font-size: 0.72rem; color: var(--muted); font-weight: 300; }
+  .footer-motto { font-size: 0.65rem; color: rgba(245,166,35,0.4); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.4rem; }
+  .powered { font-size: 0.68rem; color: rgba(255,255,255,0.2); margin-top: 1rem; }
+  .powered a { color: var(--gold); text-decoration: none; }
+
+  @keyframes up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span style="color:var(--gold)">KH</span> · Khornelius <span>Designs</span></div>
+  <a href="https://wa.me/264812310825?text=Hi%20Khornelius!%20I%20need%20a%20design%20%F0%9F%8E%A8%0AWhat%20I%20need%3A%20%0ADeadline%3A%20%0ADetails%3A%20" class="nav-cta" target="_blank">Get a Design</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🎨 Creative Minds · Powerful Impact</div>
+  <div class="hero-tagline">Your Vision — Our Design</div>
+  <h1>FLYERS,<br>POSTERS &<br><span class="gold">ADVERTISING.</span></h1>
+  <p class="hero-sub">Professional graphic design for your business — flyers, posters, business cards and more. At affordable prices.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/264812310825?text=Hi%20Khornelius!%20I%20need%20a%20design%20%F0%9F%8E%A8%0AWhat%20I%20need%3A%20%0ADeadline%3A%20%0ADetails%3A%20" class="btn-gold" target="_blank">🎨 Order a Design Now</a>
+    <a href="#services" class="btn-ghost">See What We Do ↓</a>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <span class="trust-icon">💡</span>
+    <span class="trust-label">Creative</span>
+    <span class="trust-desc">Designs</span>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">✏️</span>
+    <span class="trust-label">Unique</span>
+    <span class="trust-desc">Concepts</span>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">⚡</span>
+    <span class="trust-label">Fast</span>
+    <span class="trust-desc">Delivery</span>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">👍</span>
+    <span class="trust-label">Quality</span>
+    <span class="trust-desc">Guaranteed</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-inner">
+    <div class="eyebrow">What We Design</div>
+    <div class="section-title">OUR SERVICES</div>
+    <p class="section-sub">From simple flyers to full business branding — we bring your vision to life.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📄</div>
+        <div>
+          <div class="service-name">Flyer Design</div>
+          <div class="service-desc">Eye-catching flyers for events, promos, and business advertising.</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🖼️</div>
+        <div>
+          <div class="service-name">Poster Design</div>
+          <div class="service-desc">Bold and professional posters that grab attention and deliver your message.</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💼</div>
+        <div>
+          <div class="service-name">Business Advertising</div>
+          <div class="service-desc">Full business advertising materials — banners, social media graphics, and more.</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <div>
+          <div class="service-name">Logo & Branding</div>
+          <div class="service-desc">Professional logos and brand identity that make your business memorable.</div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <div>
+          <div class="service-name">Social Media Graphics</div>
+          <div class="service-desc">Stunning posts, stories and covers for Instagram, Facebook and WhatsApp.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="process-inner">
+    <div class="eyebrow">How It Works</div>
+    <div class="section-title">SIMPLE PROCESS</div>
+    <p class="section-sub">Getting your design done is quick and easy.</p>
+    <div class="steps">
+      <div class="step-row">
+        <div class="step-left"><div class="step-dot">1</div><div class="step-line"></div></div>
+        <div class="step-content"><h4>Tell us what you need</h4><p>WhatsApp Khornelius with your design idea, purpose, and any details or content to include.</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left"><div class="step-dot">2</div><div class="step-line"></div></div>
+        <div class="step-content"><h4>We create your design</h4><p>Khornelius gets to work — creative, unique, and exactly what your business needs.</p></div>
+      </div>
+      <div class="step-row">
+        <div class="step-left"><div class="step-dot">3</div></div>
+        <div class="step-content"><h4>You receive & approve</h4><p>Get your finished design delivered fast. Request changes until you're 100% happy.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social-section">
+  <div class="social-inner">
+    <div class="eyebrow">Follow Our Work</div>
+    <div class="section-title">SEE OUR DESIGNS</div>
+    <p class="section-sub">Follow us to see our latest work and get inspired.</p>
+    <div class="social-grid">
+      <a href="https://instagram.com/khornelius.designs" class="social-card" target="_blank">
+        <div class="social-icon">📸</div>
+        <div>
+          <div class="social-platform">Instagram</div>
+          <div class="social-handle">@khornelius.designs</div>
+        </div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="#" class="social-card">
+        <div class="social-icon">👥</div>
+        <div>
+          <div class="social-platform">Facebook</div>
+          <div class="social-handle">Khornelius Designs</div>
+        </div>
+        <div class="social-arrow">→</div>
+      </a>
+      <a href="https://wa.me/264812310825" class="social-card" target="_blank">
+        <div class="social-icon">💬</div>
+        <div>
+          <div class="social-platform">WhatsApp</div>
+          <div class="social-handle">081 231 0825</div>
+        </div>
+        <div class="social-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <div class="cta-script">Let's design something amazing</div>
+    <div class="cta-title">TOGETHER!</div>
+    <p class="cta-sub">WhatsApp Mr Khornelius H.O.P.E now. Tell him what you need and he'll bring your vision to life at an affordable price.</p>
+    <div class="contact-options">
+      <a href="https://wa.me/264812310825?text=Hi%20Khornelius!%20I%20need%20a%20design%20%F0%9F%8E%A8%0AWhat%20I%20need%3A%20%0ADeadline%3A%20%0ADetails%3A%20" class="contact-btn wa" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Now
+      </a>
+      <a href="tel:0812310825" class="contact-btn call">📞 081 231 0825</a>
+      <a href="mailto:loughntinokhorneli us@gmail.com" class="contact-btn email">✉️ loughntinokhornelius@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KHORNELIUS <span>DESIGNS</span></div>
+  <div class="footer-sub">Creative Minds. Powerful Impact.</div>
+  <div class="footer-motto">Your Vision — Our Design</div>
+  <div class="powered">Powered by <a href="https://allinone-trust-live.vercel.app">allinone trust</a> 🇳🇦</div>
+</footer>
+
+</body>
+</html>
